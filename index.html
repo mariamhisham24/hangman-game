@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hangman Game</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .word-display {
+      font-size: 2.5rem;
+      letter-spacing: 0.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .letter-btn {
+      width: 40px;
+      height: 40px;
+      margin: 3px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .letter-btn:disabled {
+      background-color: #6c757d !important;
+      color: white !important;
+      cursor: not-allowed;
+    }
+    .hangman-status {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+    .wrong-letters {
+      font-weight: bold;
+      color: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5 text-center">
+    <h1 class="mb-4">Hangman Game</h1>
+    <div id="word" class="word-display"></div>
+    <div id="letters" class="d-flex flex-wrap justify-content-center mb-3"></div>
+
+    <div class="hangman-status">
+      <p>Wrong guesses: <span id="wrong-letters" class="wrong-letters">None</span></p>
+      <p>Remaining attempts: <span id="remaining">6</span></p>
+    </div>
+
+    <div id="message" class="mt-4 fs-4 fw-bold"></div>
+
+    <button id="restart-btn" class="btn btn-primary mt-4" style="display:none;">
+      Restart Game
+    </button>
+  </div>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
